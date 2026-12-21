@@ -31,6 +31,7 @@ const kAllCreatePlatforms = <String>[
   'macos',
   'web',
   'darwin',
+  'ohos',
 ];
 
 /// Provides the path where templates used by flutter_tools are stored.
