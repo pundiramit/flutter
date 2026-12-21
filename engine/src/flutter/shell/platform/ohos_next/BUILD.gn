@@ -269,10 +269,14 @@ if (target_cpu != "x86") {
 }
 
 # Exposes SwiftShader's software Vulkan ICD in the OHOS GN graph for emulator/CI
-# builds (not built by default as part of ohos_next).
-group("swiftshader_icd") {
-  deps =
-      [ "//flutter/third_party/swiftshader/src/Vulkan:swiftshader_libvulkan" ]
+# builds (not built by default as part of ohos_next). SwiftShader's Reactor has
+# no JIT backend for arm64 (Subzero lacks it, LLVM is not enabled for OHOS), and
+# an unresolved dependency here fails gn gen for the whole arm64 build.
+if (current_cpu != "arm64") {
+  group("swiftshader_icd") {
+    deps =
+        [ "//flutter/third_party/swiftshader/src/Vulkan:swiftshader_libvulkan" ]
+  }
 }
 
 group("ohos_next") {
