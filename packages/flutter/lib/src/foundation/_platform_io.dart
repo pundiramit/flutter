@@ -26,6 +26,11 @@ platform.TargetPlatform get defaultTargetPlatform {
     result = platform.TargetPlatform.macOS;
   } else if (Platform.isWindows) {
     result = platform.TargetPlatform.windows;
+  } else if (Platform.operatingSystem == 'ohos') {
+    // There is no TargetPlatform.ohos yet. A phone behaves like Android.
+    // Not Platform.isOhos: dart:io does not mark it vm:platform-const, so the
+    // compiler cannot evaluate defaultTargetPlatform with it.
+    result = platform.TargetPlatform.android;
   }
   assert(() {
     if (Platform.environment.containsKey('FLUTTER_TEST')) {
