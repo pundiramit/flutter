@@ -406,6 +406,16 @@ bool OhosEngine::LoadAotSnapshot(FlutterProjectArgs* args) {
                    config_.aot_library.c_str(), dlerror());
     return false;
   }
+  // This engine's Dart writes one snapshot for the VM and the isolates
+  // (runtime/dart_snapshot.cc); pass it as both. Older Dart wrote one for each:
+  // the four _kDartVm... and _kDartIsolate... symbols.
+  const uint8_t* data = FindSnapshotSymbol(aot_library_, "_kDartSnapshotData");
+  const uint8_t* text = FindSnapshotSymbol(aot_library_, "_kDartSnapshotText");
+  if (data != nullptr && text != nullptr) {
+    args->vm_snapshot_data = args->isolate_snapshot_data = data;
+    args->vm_snapshot_instructions = args->isolate_snapshot_instructions = text;
+    return true;
+  }
   args->vm_snapshot_data =
       FindSnapshotSymbol(aot_library_, "_kDartVmSnapshotData");
   args->vm_snapshot_instructions =
