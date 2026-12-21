@@ -172,10 +172,9 @@ void OhosEngine::Shutdown() {
   views_.clear();
   platform_task_runner_.reset();
   asset_resolver_.reset();
-  if (aot_library_ != nullptr) {
-    dlclose(aot_library_);
-    aot_library_ = nullptr;
-  }
+  // aot_library_ stays loaded: the Dart VM outlives the engine (the embedder
+  // API does not shut it down) and keeps pointers into the snapshot.
+  aot_library_ = nullptr;
 }
 
 bool OhosEngine::AttachView(FlutterViewId view_id,
